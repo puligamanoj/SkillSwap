@@ -32,15 +32,15 @@ const isDevelopment = process.env.NODE_ENV !== 'production';
 const localClientOrigin = /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/;
 
 const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || origin === clientUrl || (isDevelopment && localClientOrigin.test(origin))) {
-      callback(null, true);
-      return;
-    }
+  origin: (origin, callback) => {
+    if (!origin || origin === clientUrl || (isDevelopment && localClientOrigin.test(origin))) {
+      callback(null, true);
+      return;
+    }
 
-    callback(new Error(`Origin ${origin} is not allowed by CORS`));
-  },
-  credentials: true,
+    callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  },
+  credentials: true,
 };
 
 // Middleware
@@ -65,10 +65,10 @@ app.use('/api/notifications', notificationRoutes);
 
 // 404 Handler
 app.use((req, res, next) => {
-  res.status(404).json({
-    status: 'error',
-    message: `Route not found - ${req.originalUrl}`,
-  });
+  res.status(404).json({
+    status: 'error',
+    message: `Route not found - ${req.originalUrl}`,
+  });
 });
 
 // Global Error Handler Middleware
@@ -76,7 +76,7 @@ app.use(errorHandler);
 
 // Start HTTP & Socket.io Server
 httpServer.listen(PORT, () => {
-  console.log(`[SkillSwap Server & Sockets] Running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+  console.log(`[SkillSwap Server & Sockets] Running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
 });
 
 module.exports = httpServer;
